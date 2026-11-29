@@ -937,6 +937,12 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 `/sandbox` supports per-host network allow/deny rules that layer on top of your configured upstream proxy, instead of replacing it. This lets you permit or block specific hosts for sandboxed commands without reconfiguring your whole proxy setup — useful when a sandboxed build or test needs to reach one extra domain (like a package registry mirror) while keeping the rest of your network policy intact.
 
+If your network uses a TLS-intercepting proxy, set `sandbox.userPolicy.network.extraCaCertificates` in your user or managed settings to trust custom CA certificates for sandboxed commands.
+
+### Environment Variables for Every Process
+
+Use the `env` setting to define environment variables that Copilot passes to every process it starts: shell commands, local LSP and MCP servers, hooks, and extensions. It works with or without the sandbox.
+
 ### Sandbox Session Control
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
