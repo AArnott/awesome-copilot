@@ -270,6 +270,7 @@ Use this skill when:
 - **Name descriptively**: Use clear, action-oriented names: `generate-tests`, not `helper`
 - **Keep assets lean**: Bundled files should be under 5 MB each
 - **Test thoroughly**: Verify skills work with different inputs and codebases
+- **Respect the prompt budget**: Copilot CLI limits how much skill information goes into the prompt. When skill descriptions are shortened or omitted because they exceed that budget, the CLI warns you and points to the `SKILL_CHAR_BUDGET` setting. Keep descriptions concise, and list skills you don't need in `disabledSkills` so they don't use up the budget.
 
 ### Writing Style Guidelines
 
