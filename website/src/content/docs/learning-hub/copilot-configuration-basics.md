@@ -481,6 +481,8 @@ The settings dashboard supports global search across settings and local resource
 
 To open the current session in VS Code, use `/code`.
 
+To list local or remote sessions without opening the interactive CLI, run `copilot sessions list`. Add `--json` for script-friendly output.
+
 The `/settings` command and the `/model` command both support **`--repo` and `--local` flags** for explicitly scoping which layer of settings you want to view or edit:
 
 ```
