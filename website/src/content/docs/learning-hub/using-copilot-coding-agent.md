@@ -360,6 +360,12 @@ copilot --resume
 
 Since v1.0.47, `--resume` also surfaces **cloud agent sessions that haven't yet pushed any changes** to their branch — useful for connecting to a session early in its run, before it has committed anything.
 
+To list local or remote sessions without opening the interactive CLI, run `copilot sessions list`. Add `--json` for script-friendly output.
+
+```bash
+copilot sessions list --json
+```
+
 ### Why Use Remote Control?
 
 | Scenario | Benefit |
