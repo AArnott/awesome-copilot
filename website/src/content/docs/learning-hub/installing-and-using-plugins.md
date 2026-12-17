@@ -339,6 +339,10 @@ The Agent Plugins standard also standardizes how MCP server configuration is bun
 
 This is useful for plugins that bundle dedicated tooling (for example, a database plugin that ships its own MCP server) — users get both the agent/skill and the required MCP server in a single install step.
 
+### Agent Plugins 1.1
+
+Copilot CLI supports Agent Plugins 1.1, which adds portable hooks and skills, MCP profiles, and extensions to the plugin manifest. Plugins written to the 1.1 spec work across compatible tools without Copilot-specific changes.
+
 ## Best Practices
 
 - **Start with a marketplace plugin** before building your own — there may already be one that fits your needs
