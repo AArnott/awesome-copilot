@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-22
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -169,6 +169,8 @@ A well-organized Copilot configuration directory looks like this:
     ├── typescript-conventions.instructions.md
     └── api-design.instructions.md
 ```
+
+In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
 
 ### Monorepo Support
 
@@ -421,6 +423,7 @@ CLI settings use **camelCase** naming. Key settings added in recent releases:
 |---------|-------------|
 | `includeCoAuthoredBy` | Include Co-authored-by trailer in commits |
 | `effortLevel` | Default reasoning effort level (`low`, `medium`, `high`) |
+| `reasoningSummary` | Reasoning summary style: automatic, concise, detailed, or none |
 | `autoUpdatesChannel` | Update channel (`stable`, `preview`) |
 | `statusLine` | Show status line in the terminal UI |
 | `include_gitignored` | Include gitignored files in `@` file search |
@@ -480,6 +483,16 @@ The `/settings` command opens an interactive dialog to browse and edit all user 
 The settings dashboard supports global search across settings and local resources — type to filter by name. Changes take effect immediately.
 
 To open the current session in VS Code, use `/code`.
+
+To give Copilot access to a folder outside your launch directory, use `/add-dir`. Add `--save` to remember it for future sessions in the same repository (requires v1.0.129 or later):
+
+```
+/add-dir ../shared-lib --save
+/list-dirs                      # view allowed and saved folders
+/remove-dir ../shared-lib       # revoke access
+```
+
+If `settings.json` is malformed, Copilot CLI shows an error, and non-interactive runs exit with a failure. Invalid individual settings produce warnings.
 
 The `/settings` command and the `/model` command both support **`--repo` and `--local` flags** for explicitly scoping which layer of settings you want to view or edit:
 
@@ -964,6 +977,7 @@ This section collects settings and behaviors that **changed or were renamed** in
 - **`worktreeBaseRef` now defaults to `HEAD` for all worktree-creation paths.** The `--worktree` startup flag previously defaulted to branching from the remote default branch instead.
 - **Sandbox local network access is now allowed by default.** Earlier releases blocked localhost and private-network access from sandboxed commands. Current releases allow it, so commands can reach local services; turn off **Allow local network** in `/sandbox` if you want the stricter isolation. Linux sandboxing also requires `slirp4netns`, `nsenter`, `iptables`, `ip6tables`, `iptables-restore`, and `ip6tables-restore` on `PATH`.
 - **`copilot plugins` lost its cross-kind flags.** The `--kind`, `--scope`, `--mcp`, and `--skill` flags were removed; `copilot plugins list` is now an alias of `copilot plugin list` and reports only plugins. Scripts using `copilot plugins install --skill [--scope project]` should switch to `copilot skill add [--project]`, and scripts reading `.plugins` from `copilot plugins list --json` should expect a flat array instead of the previous `{ plugins, errors }` object.
+- **Sandboxed shells always use an isolated `GH_CONFIG_DIR`.** If sandboxed commands relied on reading your host GitHub CLI configuration, enable `sandbox.auth.gh` to authenticate `gh` (changed in v1.0.126).
 - **Auto allow-all mode requires experimental mode.** The previous `AUTO_APPROVAL` environment variable approach was removed in favor of `/experimental on` (or `--experimental`) plus `/allow-all auto`.
 - **Ctrl+D no longer queues messages.** It now uses its default terminal behavior; use **Ctrl+Q** or **Ctrl+Enter** to queue a message instead.
 - **The CLI's command-line parser was rewritten** (moving off Commander to a Rust-based grammar). As a result, some error and help wording changed, `copilot login --host` now works correctly, and `--max-autopilot-continues` no longer accepts scientific notation as a value.
