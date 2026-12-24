@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-24
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -253,7 +253,7 @@ Guide users through creating, reviewing, and deploying infrastructure code.
 
 ### Reusable Skills
 
-Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`.
+Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`. Copilot CLI also loads project skills from `.copilot/skills/` in trusted workspaces.
 
 **Example skill** (`generate-tests/SKILL.md`):
 ```markdown
@@ -830,6 +830,12 @@ copilot --no-sandbox -p "Set up development environment with system tools"
 ```
 
 These flags apply only to the current invocation — your persisted sandbox preference remains unchanged.
+
+**Saved folder access**: To let the agent work with files outside the launch folder, use `/add-dir <dir>`. Add `--save` (requires v1.0.129 or later) to keep that access for future sessions in the same repository; some permission prompts offer the same choice. Run `/list-dirs` to review saved folders and `/remove-dir` to revoke access.
+
+**Computer Use and MCP sandboxing**: Built-in Computer Use is disabled by default when MCP sandboxing is enabled. To run it unsandboxed, opt in with the `sandbox.computerUseBypass` setting or through the `/sandbox` dialog. Organizations can also control this with managed settings.
+
+**Invalid settings**: The CLI reports an error for malformed `settings.json` and warns about invalid settings. Non-interactive runs exit with an error on malformed JSON, so check this file first if an automated job starts failing.
 
 **`allowDevToolAccess` sandbox setting**: When the sandbox is enabled, this setting grants sandboxed builds access to toolchain caches, registries, config files, and installs (npm cache, pip cache, Go module cache, etc.) so builds work without extra setup. Set it to `false` in `/settings` to opt out if you want a stricter sandbox that blocks all toolchain access. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) if you have an older `allowDevToolCaches` value configured.
 
