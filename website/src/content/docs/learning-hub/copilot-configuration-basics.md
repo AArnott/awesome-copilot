@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-25
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -253,7 +253,7 @@ Guide users through creating, reviewing, and deploying infrastructure code.
 
 ### Reusable Skills
 
-Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`.
+Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`. Copilot CLI also loads project skills from `.copilot/skills/` in trusted workspaces (v1.0.129 or later).
 
 **Example skill** (`generate-tests/SKILL.md`):
 ```markdown
@@ -415,7 +415,9 @@ Configuration file: `~/.copilot-cli/config.json`
 }
 ```
 
-CLI settings use **camelCase** naming. Key settings added in recent releases:
+The CLI reports malformed JSON in `settings.json` and warns about invalid settings. Non-interactive runs exit with an error on malformed JSON, so validate the file before using it in scripts or CI.
+
+CLI settings use **camelCase** naming. Key settings:
 
 | Setting | Description |
 |---------|-------------|
@@ -480,6 +482,14 @@ The `/settings` command opens an interactive dialog to browse and edit all user 
 The settings dashboard supports global search across settings and local resources — type to filter by name. Changes take effect immediately.
 
 To open the current session in VS Code, use `/code`.
+
+To give Copilot access to a directory outside the current one, use `/add-dir`. Add `--save` to remember the access for future sessions in the same repository (requires v1.0.129 or later); some permission prompts also offer this.
+
+```
+/add-dir ../shared-lib --save   # grant and remember access
+/list-dirs                      # view allowed and saved folders
+/remove-dir ../shared-lib       # revoke access
+```
 
 The `/settings` command and the `/model` command both support **`--repo` and `--local` flags** for explicitly scoping which layer of settings you want to view or edit:
 
