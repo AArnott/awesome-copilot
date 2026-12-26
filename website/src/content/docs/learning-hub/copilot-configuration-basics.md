@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-26
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -191,6 +191,10 @@ my-monorepo/
 ```
 
 When you work inside `packages/api/`, Copilot loads configuration from `packages/api/.github/`, then `packages/.github/` (if it exists), then the root `.github/`. This layered discovery ensures the right context is active no matter where in the repository you're working.
+
+### Project Configuration in `.copilot/`
+
+In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
 
 ### Personal Skills Directory
 
@@ -480,6 +484,14 @@ The `/settings` command opens an interactive dialog to browse and edit all user 
 The settings dashboard supports global search across settings and local resources — type to filter by name. Changes take effect immediately.
 
 To open the current session in VS Code, use `/code`.
+
+To give Copilot access to a folder outside the working directory, use `/add-dir`. Add `--save` to keep that access for future sessions in the same repository (some permission prompts offer this too):
+
+```
+/add-dir ../shared-libs --save
+/list-dirs                      # view allowed and saved folders
+/remove-dir ../shared-libs      # revoke access
+```
 
 The `/settings` command and the `/model` command both support **`--repo` and `--local` flags** for explicitly scoping which layer of settings you want to view or edit:
 
@@ -837,7 +849,9 @@ These flags apply only to the current invocation — your persisted sandbox pref
 
 **`worktreeBaseRef` setting**: Controls whether `/worktree`, `/worktree new`, and the `--worktree` startup flag create the new worktree from `HEAD` or from the remote default branch. All three default to `HEAD`. Set this in `/settings` if you want worktrees to branch from the remote default instead.
 
-**Sandbox network isolation**: On macOS and Linux, sandboxed commands cannot reach services running on your own machine, including a server the sandboxed command itself starts on `127.0.0.1`. This means test suites that bind a local port will fail inside the sandbox. Turn on **Allow local network** in `/sandbox` to restore access to localhost. On Linux, sandboxing also requires `slirp4netns`, `nsenter`, `iptables`, `ip6tables`, `iptables-restore`, and `ip6tables-restore` on `PATH` — install these if sandboxed commands start failing to launch. Additionally, Linux sandboxes restrict network egress to the configured HTTP(S) proxy when one is set; this proxy mode requires `slirp4netns`, `util-linux` 2.35+, `iptables`, and `/dev/net/tun` access.
+**Computer Use and the sandbox**: Built-in Computer Use is disabled by default when MCP sandboxing is enabled. To run it unsandboxed anyway, opt in with `sandbox.computerUseBypass` (also available in the `/sandbox` dialog and managed settings).
+
+**Sandbox network access**: Sandboxed commands can reach services on your own machine, such as a test server on `127.0.0.1`. Turn off **Allow local network** in `/sandbox` for stricter isolation. On Linux, sandboxing also requires `slirp4netns`, `nsenter`, `iptables`, `ip6tables`, `iptables-restore`, and `ip6tables-restore` on `PATH` — install these if sandboxed commands start failing to launch. Additionally, Linux sandboxes restrict network egress to the configured HTTP(S) proxy when one is set; this proxy mode requires `slirp4netns`, `util-linux` 2.35+, `iptables`, and `/dev/net/tun` access.
 
 The `--attachment` flag (available in prompt mode, `-p`) lets you attach files — images or native documents — to the initial prompt in non-interactive mode:
 
