@@ -3,7 +3,7 @@ title: 'Automating with Hooks'
 description: 'Learn how to use hooks to automate lifecycle events like formatting, linting, and governance checks during Copilot agent sessions.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-27
 estimatedReadingTime: '8 minutes'
 tags:
   - hooks
@@ -268,6 +268,8 @@ In autopilot mode, a `preToolUse` hook that returns an `ask` decision is denied 
 The `PermissionRequest` hook fires when the CLI shows a permission prompt to the user — for example, when the agent wants to run a shell command for the first time. Unlike `preToolUse` (which can block specific tool *calls*), `PermissionRequest` intercepts the permission approval UI itself, making it ideal for **headless and CI environments** where no one is available to click "Allow".
 
 Permission approvals are persisted by directory by default — once you approve a permission for a given working directory, that approval carries over to future sessions started in the same directory. You no longer need to re-approve the same tools every time. Use `PermissionRequest` hooks to automate approvals in CI, and rely on the persisted approvals for interactive local sessions.
+
+MCP tools are named `server-tool` in `permissionRequest` hooks, matching the tool-use hooks. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) if your matchers use `server/tool`.
 
 When your hook script exits with code `0`, the permission request is **approved**. Exit with a non-zero code to **deny** it (the user will still see the prompt).
 
@@ -657,6 +659,7 @@ echo "Pre-commit checks passed ✅"
 This section collects behavior changes from past releases that may explain historical bugs or inconsistent-looking output — everything above describes current behavior.
 
 - **The `matcher` field bug fixes**: Before **v1.0.36**, `matcher` was silently ignored entirely, so hooks fired for all tool calls regardless of the regex. In **v1.0.63**, a follow-up bug affecting `postToolUse` matchers with pipe-separated patterns (e.g., `"matcher": "Edit|Write"`) was fixed; before that release, those matchers were silently dropped. If a hook using `matcher` doesn't fire selectively as expected, check the CLI version before troubleshooting the hook configuration.
+- **MCP tool names in `permissionRequest` hooks changed.** Starting in **v1.0.130** (in pre-release at the time of writing), these hooks receive `server-tool` instead of `server/tool`. Update existing matchers and scripts when you upgrade.
 - **`postToolUse` used to also fire on tool failures.** Before **v1.0.15**, it fired for both successful and failed tool calls. It now only fires on success; failures are reported to the dedicated `postToolUseFailure` event. Migrate any failure-handling logic in a `postToolUse` hook to `postToolUseFailure`.
 
 ## Common Questions

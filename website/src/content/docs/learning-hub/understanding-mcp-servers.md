@@ -3,7 +3,7 @@ title: 'Understanding MCP Servers'
 description: 'Learn how Model Context Protocol servers extend GitHub Copilot with access to external tools, databases, and APIs.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-27
 estimatedReadingTime: '8 minutes'
 tags:
   - mcp
@@ -68,6 +68,7 @@ MCP servers are configured per-workspace. GitHub Copilot CLI discovers server de
 | `.mcp.json` | Repository root | Preferred for repo-shared configuration |
 | `.github/mcp.json` | Repository `.github/` folder | Auto-loaded workspace config |
 | `.vscode/mcp.json` | VS Code workspace | VS Code–compatible workspace config |
+| `.copilot/mcp-config.json` | Project `.copilot/` folder | Loaded in trusted workspaces (v1.0.129 or later) |
 | `devcontainer.json` | Dev container | Available when running inside a container |
 
 > **Security**: Workspace MCP servers are loaded **only after folder trust is confirmed**. If you haven't explicitly trusted a folder, servers defined in its config files won't start — protecting you from malicious MCP server configurations in untrusted repositories.
@@ -216,6 +217,8 @@ Some MCP servers require authentication to connect to protected resources. GitHu
 > **Tip**: If your MCP server uses OAuth with Dynamic Client Registration but hosts its authorization metadata at a non-standard URL (as some enterprise servers like Atlassian Rovo do), Copilot CLI handles this automatically.
 
 Copilot CLI can sign in to MCP servers using a **Client ID Metadata Document (CIMD)** for OAuth, an alternative to Dynamic Client Registration where the client's identity is published as a metadata document at a URL instead of being registered ahead of time with the authorization server.
+
+To authenticate the built-in GitHub MCP server with a different token from the one used for Copilot requests, set the `COPILOT_GITHUB_MCP_TOKEN` environment variable (requires v1.0.130 or later, in pre-release at the time of writing).
 
 ## How Agents Use MCP Tools
 

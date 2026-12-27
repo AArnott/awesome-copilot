@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-27
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -169,6 +169,8 @@ A well-organized Copilot configuration directory looks like this:
     ├── typescript-conventions.instructions.md
     └── api-design.instructions.md
 ```
+
+In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json` (v1.0.129 or later).
 
 ### Monorepo Support
 
@@ -940,6 +942,20 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 ### Sandbox Session Control
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
+
+### Directory Access
+
+Use `/add-dir <dir>` to give Copilot CLI access to a folder outside the one you launched it from. Access applies to the current session unless you save it for future sessions in the same repository:
+
+```
+/add-dir ../shared-lib --save   # remember this folder for this repository
+/list-dirs                      # view allowed and saved folders
+/remove-dir                     # revoke access
+```
+
+Eligible permission prompts also offer to save folder access. Saving access requires v1.0.129 or later.
+
+To reopen all the local sessions you had loaded when you last quit in the current folder, start the CLI with `copilot --resume-all` (requires v1.0.130 or later, in pre-release at the time of writing).
 
 ### Assisted Permissions Guidance
 
