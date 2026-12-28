@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-28
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -253,7 +253,7 @@ Guide users through creating, reviewing, and deploying infrastructure code.
 
 ### Reusable Skills
 
-Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`.
+Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`. Copilot CLI also loads project skills from `.copilot/skills/` in trusted workspaces.
 
 **Example skill** (`generate-tests/SKILL.md`):
 ```markdown
@@ -516,6 +516,20 @@ You can also name a session at startup with the `--name` flag, and resume it by 
 copilot --name "auth-refactor"          # start a session with a given name
 copilot --resume="auth-refactor"        # resume that session by name
 ```
+
+To pick up where you left off across several sessions, `copilot --resume-all` reopens the local sessions you had loaded when you last quit in the current folder (requires v1.0.130 or later, in prerelease as of late December 2026).
+
+### Saved Folder Access
+
+Use `/add-dir` to give Copilot access to a directory outside the launch folder. Add `--save` to keep that access for future sessions in the same repository:
+
+```
+/add-dir ../shared-lib --save
+/list-dirs                      # view allowed and saved directories
+/remove-dir ../shared-lib       # revoke access
+```
+
+Some permission prompts also offer to save folder access. Save only directories you're comfortable exposing to every future session in that repository.
 
 The `/session delete` command removes sessions you no longer need:
 
@@ -830,6 +844,12 @@ copilot --no-sandbox -p "Set up development environment with system tools"
 ```
 
 These flags apply only to the current invocation — your persisted sandbox preference remains unchanged.
+
+For prompt-mode jobs where cost matters more than speed, `--service-tier flex` sends lower-cost requests on supported models (requires v1.0.130 or later, in prerelease as of late December 2026):
+
+```bash
+copilot --service-tier flex -p "Summarize the open TODOs in this repository"
+```
 
 **`allowDevToolAccess` sandbox setting**: When the sandbox is enabled, this setting grants sandboxed builds access to toolchain caches, registries, config files, and installs (npm cache, pip cache, Go module cache, etc.) so builds work without extra setup. Set it to `false` in `/settings` to opt out if you want a stricter sandbox that blocks all toolchain access. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) if you have an older `allowDevToolCaches` value configured.
 
